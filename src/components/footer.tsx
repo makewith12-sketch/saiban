@@ -1,5 +1,6 @@
 // src/components/footer.tsx
-import React from 'react';
+import React, { useState } from 'react';
+import { supabase } from '../lib/supabase';
 
 const Facebook = (props: React.SVGProps<SVGSVGElement>) => (
   <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24" {...props}>
@@ -31,6 +32,13 @@ const Youtube = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 export default function Footer() {
+  const [email, setEmail] = useState('');
+  const [isSubscribing, setIsSubscribing] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<{
+    type: 'success' | 'error';
+    text: string;
+  } | null>(null);
+
   const socialLinks = [
     {
       Icon: Linkedin,
@@ -54,6 +62,60 @@ export default function Footer() {
     },
   ];
 
+  const handleSubscribe = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setStatusMessage(null);
+
+    const normalizedEmail = email.trim().toLowerCase();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!normalizedEmail || !emailRegex.test(normalizedEmail)) {
+      setStatusMessage({
+        type: 'error',
+        text: 'Please enter a valid email address.',
+      });
+      return;
+    }
+
+    setIsSubscribing(true);
+
+    try {
+      const { error } = await supabase
+        .from('newsletter_subscribers')
+        .insert([{ email: normalizedEmail }]);
+
+      if (error) {
+        // Postgres unique_violation code when email already exists
+        if (error.code === '23505') {
+          setStatusMessage({
+            type: 'success',
+            text: "You're already subscribed to our monthly updates!",
+          });
+          setEmail('');
+          return;
+        }
+        throw error;
+      }
+
+      setStatusMessage({
+        type: 'success',
+        text: 'Subscribed! Look out for our next monthly update.',
+      });
+      setEmail('');
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : 'Unable to subscribe right now. Please try again.';
+      setStatusMessage({
+        type: 'error',
+        text: message,
+      });
+    } finally {
+      setIsSubscribing(false);
+    }
+  };
+
   return (
     <footer className="bg-[#091525] text-slate-300 font-sans relative overflow-hidden pt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -68,15 +130,46 @@ export default function Footer() {
               once a month.
             </p>
           </div>
-          <div className="flex flex-col sm:flex-row w-full lg:w-auto gap-4">
-            <input
-              type="email"
-              placeholder="Your email address"
-              className="w-full sm:w-[320px] bg-transparent border border-[#2a3747] rounded-md px-5 py-3.5 text-white focus:outline-none focus:border-slate-400 placeholder-slate-500 text-sm"
-            />
-            <button className="bg-white text-slate-900 font-semibold px-8 py-3.5 rounded-md hover:bg-slate-100 transition-colors text-sm">
-              Subscribe
-            </button>
+
+          <div className="w-full lg:w-auto">
+            <form
+              onSubmit={handleSubscribe}
+              noValidate
+              className="flex flex-col sm:flex-row w-full lg:w-auto gap-4"
+            >
+              <input
+                type="email"
+                name="email"
+                required
+                aria-label="Email address for monthly rate updates"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (statusMessage) setStatusMessage(null);
+                }}
+                placeholder="Your email address"
+                disabled={isSubscribing}
+                className="w-full sm:w-[320px] bg-transparent border border-[#2a3747] rounded-md px-5 py-3.5 text-white focus:outline-none focus:border-slate-400 placeholder-slate-500 text-sm disabled:opacity-60"
+              />
+              <button
+                type="submit"
+                disabled={isSubscribing}
+                className="bg-white text-slate-900 font-semibold px-8 py-3.5 rounded-md hover:bg-slate-100 disabled:opacity-60 disabled:cursor-not-allowed transition-colors text-sm"
+              >
+                {isSubscribing ? 'Subscribing...' : 'Subscribe'}
+              </button>
+            </form>
+
+            {statusMessage && (
+              <p
+                role="status"
+                className={`mt-2.5 text-xs font-medium ${
+                  statusMessage.type === 'success' ? 'text-[#8ec843]' : 'text-red-400'
+                }`}
+              >
+                {statusMessage.text}
+              </p>
+            )}
           </div>
         </div>
 
@@ -130,7 +223,6 @@ export default function Footer() {
               <li><a href="/home-loans" className="hover:text-white transition">Home Loan</a></li>
               <li><a href="/personal-loans" className="hover:text-white transition">Personal Loan</a></li>
               <li><a href="/business-loans" className="hover:text-white transition">Business Loan</a></li>
-              <li><a href="/business-loans/secured-term-loan" className="hover:text-white transition">Loan Against Property</a></li>
             </ul>
           </div>
 
@@ -141,8 +233,7 @@ export default function Footer() {
             </h4>
             <ul className="space-y-3.5 text-[0.9rem] text-[#c0cbd8]">
               <li><a href="/about" className="hover:text-white transition">About us</a></li>
-              <li><a href="/#partners" className="hover:text-white transition">Our partners</a></li>
-              <li><a href="/contact" className="hover:text-white transition">Careers</a></li>
+              <li><a href="/apply" className="hover:text-white transition">Apply Now</a></li>
               <li>
                 <a href="/contact" className="hover:text-white transition font-semibold text-white">
                   Contact
@@ -164,8 +255,6 @@ export default function Footer() {
               </li>
               <li><a href="/business-loans/eligibility-check" className="hover:text-white transition">Eligibility check</a></li>
               <li><a href="/cibil-score" className="hover:text-white transition">CIBIL score</a></li>
-              <li><a href="/insights" className="hover:text-white transition">Knowledge centre</a></li>
-              <li><a href="/#faqs" className="hover:text-white transition">FAQs</a></li>
             </ul>
           </div>
 
@@ -196,9 +285,8 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center text-xs text-[#8c9bab] mb-6">
             <p>© 2026 Saiban Capital Solutions. All rights reserved.</p>
             <div className="flex gap-6 mt-4 md:mt-0">
-              <a href="#" className="hover:text-white transition">Privacy policy</a>
-              <a href="#" className="hover:text-white transition">Terms of use</a>
-              <a href="#" className="hover:text-white transition">Grievance redressal</a>
+              <a href="/privacy-policy" className="hover:text-white transition">Privacy policy</a>
+              <a href="/terms-of-use" className="hover:text-white transition">Terms of use</a>
             </div>
           </div>
           <p className="text-[0.7rem] text-[#6b7b8f] leading-relaxed max-w-[85%]">

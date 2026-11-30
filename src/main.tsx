@@ -37,6 +37,8 @@ import InvoiceDiscounting from './pages/InvoiceDiscounting.tsx'
 import SupplyChainFinance from './pages/SupplyChainFinance.tsx'
 import LastMileFunding from './pages/LastMileFunding.tsx'
 import BusinessEligibilityCheck from './pages/BusinessEligibilityCheck.tsx'
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage.tsx'
+import TermsOfUsePage from './pages/TermsOfUsePage.tsx'
 const pathname = window.location.pathname;
 const articleMatch = pathname.match(/^\/insights\/([^/]+)\/?$/);
 const isAdminRoute = pathname.startsWith('/admin');
@@ -83,6 +85,10 @@ createRoot(document.getElementById('root')!).render(
       <LastMileFunding />
     ) : pathname === '/business-loans/eligibility-check' ? (
       <BusinessEligibilityCheck />
+    ) : pathname === '/privacy-policy' ? (
+      <PrivacyPolicyPage />
+    ) : pathname === '/terms-of-use' ? (
+      <TermsOfUsePage />
     ) : (
       <>
         <Header />
