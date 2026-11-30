@@ -9,20 +9,20 @@ import { CheckIcon, StarIcon } from '@heroicons/react/24/solid';
 
 const trustedAvatars = [
   {
-    src: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=128&q=80',
-    alt: 'Verified borrower portrait',
+    src: '/avatars/client-1.avif',
+    alt: 'Verified Indian borrower portrait',
   },
   {
-    src: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=128&q=80',
-    alt: 'Business owner portrait',
+    src: 'https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=128&q=80',
+    alt: 'Indian business owner portrait',
   },
   {
-    src: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=128&q=80',
-    alt: 'Homeowner client portrait',
+    src: 'https://images.unsplash.com/photo-1623091410901-00e2d268901f?auto=format&fit=crop&w=128&q=80',
+    alt: 'Indian homeowner client portrait',
   },
   {
-    src: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=128&q=80',
-    alt: 'Entrepreneur client portrait',
+    src: 'https://images.unsplash.com/photo-1607346256330-dee7af15f7c5?auto=format&fit=crop&w=128&q=80',
+    alt: 'Indian entrepreneur client portrait',
   },
 ];
 
@@ -64,7 +64,7 @@ export default function Hero() {
               <br />
               Grow with{' '}
               <span className="text-[#0052cc] font-serif italic font-normal text-[1.08em] tracking-normal block sm:inline">
-              confidence.
+                confidence.
               </span>
             </h1>
 

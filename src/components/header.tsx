@@ -539,7 +539,7 @@ export default function Header() {
 
               {/* Right: EMI Calculator */}
               <a
-                href="http://localhost:5173/calculator"
+                href="/calculator"
                 className="flex items-center justify-center gap-1.5 sm:gap-2 px-1.5 sm:px-3 py-1 rounded-xl active:bg-blue-100/70 hover:bg-blue-50/70 transition-colors min-w-0"
               >
                 <span className="flex h-5 w-5 sm:h-5.5 sm:w-5.5 shrink-0 items-center justify-center rounded-md bg-[#0052cc]/12 text-[#0052cc]">

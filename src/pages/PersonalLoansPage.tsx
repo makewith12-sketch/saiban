@@ -26,7 +26,7 @@ import {
   Receipt,
   Scale,
   ShieldCheck,
-  Sparkles,
+  House,
   Star,
   TrendingDown,
   UserCheck,
@@ -458,7 +458,7 @@ export default function PersonalLoansPage() {
       badge: 'Zero Downpayment',
       rate: '10.65% p.a.*',
       range: '₹75,000 – ₹15 Lakh',
-      icon: Sparkles,
+      icon: House,
       photo:
         'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=85',
       caption: 'Rohan & Sneha upgraded their studio apartment without breaking their mutual fund SIPs.',
@@ -484,7 +484,7 @@ export default function PersonalLoansPage() {
       range: '₹2 Lakh – ₹40 Lakh',
       icon: HeartHandshake,
       photo:
-        'https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=85',
+        '/personalloan.jpg?auto=format&fit=crop&w=1200&q=85',
       caption: 'Fund venue, travel, and family milestones smoothly with up to 7-year repayment comfort.',
       perks: ['Up to 84-month tenure', 'Co-applicant option', '24-hour digital sanction*'],
     },
@@ -642,10 +642,10 @@ export default function PersonalLoansPage() {
                 <div className="pt-4 flex flex-wrap items-center gap-4">
                   <div className="flex -space-x-3">
                     {[
-                      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80',
-                      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=80',
-                      'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=120&q=80',
-                      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80',
+                      '/avatars/client-1.avif',
+                      'https://images.unsplash.com/photo-1595152772835-219674b2a8a6?auto=format&fit=crop&w=128&q=80',
+                      'https://images.unsplash.com/photo-1623091410901-00e2d268901f?auto=format&fit=crop&w=128&q=80',
+                      'https://images.unsplash.com/photo-1607346256330-dee7af15f7c5?auto=format&fit=crop&w=128&q=80',
                     ].map((src, idx) => (
                       <img
                         key={idx}
@@ -1433,7 +1433,7 @@ export default function PersonalLoansPage() {
                   <div>
                     <div className="flex items-center justify-between mb-4">
                       <span className="inline-flex items-center gap-2 rounded-full bg-[#f4faef] px-3.5 py-1 text-xs font-bold text-[#558b2f]">
-                        <Sparkles className="h-3.5 w-3.5" /> Debt-Free Accelerator
+                        <House className="h-3.5 w-3.5" /> Debt-Free Accelerator
                       </span>
                       <span className="text-xs font-extrabold text-[#0a192f]">
                         {formatINR(extraYearlyPrepay)}/yr

@@ -53,7 +53,7 @@ export default function SubHero() {
 
   const cards = [
     {
-      image: '/house.png',
+      image: '/house.jpeg?auto=format&fit=crop&w=800&q=80',
       tag: 'Most popular',
       icon: (
         <svg
@@ -82,7 +82,7 @@ export default function SubHero() {
       href: '/home-loans',
     },
     {
-      image: '/family.png',
+      image: '/personalloan.jpg',
       tag: 'Minimal paperwork',
       icon: (
         <svg
