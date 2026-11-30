@@ -31,6 +31,29 @@ const Youtube = (props: React.SVGProps<SVGSVGElement>) => (
 );
 
 export default function Footer() {
+  const socialLinks = [
+    {
+      Icon: Linkedin,
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/company/saiban-capital/',
+    },
+    {
+      Icon: Instagram,
+      label: 'Instagram',
+      href: 'https://www.instagram.com/saibancapital_',
+    },
+    {
+      Icon: Facebook,
+      label: 'Facebook',
+      href: 'https://www.facebook.com/people/Saiban-capital/61577933769977/#',
+    },
+    {
+      Icon: Youtube,
+      label: 'YouTube',
+      href: '#',
+    },
+  ];
+
   return (
     <footer className="bg-[#091525] text-slate-300 font-sans relative overflow-hidden pt-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -83,10 +106,13 @@ export default function Footer() {
               Independent loan advisory helping families and businesses borrow better — home, personal and business loans from trusted lenders.
             </p>
             <div className="flex gap-3">
-              {[Linkedin, Instagram, Facebook, Youtube].map((Icon, i) => (
+              {socialLinks.map(({ Icon, label, href }) => (
                 <a 
-                  key={i} 
-                  href="#" 
+                  key={label} 
+                  href={href}
+                  aria-label={label}
+                  target={href.startsWith('http') ? '_blank' : undefined}
+                  rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   className="w-9 h-9 rounded border border-[#2a3747] flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-500 transition-all"
                 >
                   <Icon width={16} height={16} strokeWidth={1.5} />
@@ -101,11 +127,10 @@ export default function Footer() {
               LOANS
             </h4>
             <ul className="space-y-3.5 text-[0.9rem] text-[#c0cbd8]">
-              <li><a href="#" className="hover:text-white transition">Home Loan</a></li>
-              <li><a href="#" className="hover:text-white transition">Personal Loan</a></li>
-              <li><a href="/apply" className="hover:text-white transition">Business Loan</a></li>
-              <li><a href="#" className="hover:text-white transition">Loan Against Property</a></li>
-              <li><a href="#" className="hover:text-white transition">Balance Transfer</a></li>
+              <li><a href="/home-loans" className="hover:text-white transition">Home Loan</a></li>
+              <li><a href="/personal-loans" className="hover:text-white transition">Personal Loan</a></li>
+              <li><a href="/business-loans" className="hover:text-white transition">Business Loan</a></li>
+              <li><a href="/business-loans/secured-term-loan" className="hover:text-white transition">Loan Against Property</a></li>
             </ul>
           </div>
 
@@ -115,12 +140,14 @@ export default function Footer() {
               COMPANY
             </h4>
             <ul className="space-y-3.5 text-[0.9rem] text-[#c0cbd8]">
-              <li><a href="#" className="hover:text-white transition">About us</a></li>
-              <li><a href="#" className="hover:text-white transition">Our partners</a></li>
-              <li><a href="#" className="hover:text-white transition">Careers</a></li>
-              <li><a href="/contact" className="hover:text-white transition font-semibold text-white">
-        Contact
-      </a></li>
+              <li><a href="/about" className="hover:text-white transition">About us</a></li>
+              <li><a href="/#partners" className="hover:text-white transition">Our partners</a></li>
+              <li><a href="/contact" className="hover:text-white transition">Careers</a></li>
+              <li>
+                <a href="/contact" className="hover:text-white transition font-semibold text-white">
+                  Contact
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -135,9 +162,10 @@ export default function Footer() {
                   EMI calculator
                 </a>
               </li>
-              <li><a href="#" className="hover:text-white transition">Eligibility check</a></li>
-              <li><a href="#" className="hover:text-white transition">Knowledge centre</a></li>
-              <li><a href="#" className="hover:text-white transition">FAQs</a></li>
+              <li><a href="/business-loans/eligibility-check" className="hover:text-white transition">Eligibility check</a></li>
+              <li><a href="/cibil-score" className="hover:text-white transition">CIBIL score</a></li>
+              <li><a href="/insights" className="hover:text-white transition">Knowledge centre</a></li>
+              <li><a href="/#faqs" className="hover:text-white transition">FAQs</a></li>
             </ul>
           </div>
 
@@ -148,8 +176,16 @@ export default function Footer() {
             </h4>
             <ul className="space-y-3.5 text-[0.9rem] text-[#c0cbd8]">
               <li>Thane West, Thane, Maharashtra 400601</li>
-              <li className="pt-2">+91 8127727747 </li>
-              <li>info@saibancapital.com</li>
+              <li className="pt-2">
+                <a href="tel:+918127727747" className="hover:text-white transition">
+                  +91 8127727747
+                </a>
+              </li>
+              <li>
+                <a href="mailto:info@saibancapital.com" className="hover:text-white transition">
+                  info@saibancapital.com
+                </a>
+              </li>
             </ul>
           </div>
 

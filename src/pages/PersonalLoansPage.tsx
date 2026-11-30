@@ -460,7 +460,7 @@ export default function PersonalLoansPage() {
       range: '₹75,000 – ₹15 Lakh',
       icon: House,
       photo:
-        'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=85',
+        '/studio.jpg?auto=format&fit=crop&w=1200&q=85',
       caption: 'Rohan & Sneha upgraded their studio apartment without breaking their mutual fund SIPs.',
       perks: ['No merchant lock-in', 'Direct account credit', 'Flexible 12–60 month EMIs'],
     },
@@ -472,7 +472,7 @@ export default function PersonalLoansPage() {
       range: '₹1.5 Lakh – ₹25 Lakh',
       icon: Layers,
       photo:
-        'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1200&q=85',
+        '/credit.avif?auto=format&fit=crop&w=1200&q=85',
       caption: 'Replace multiple 38% APR credit card balances with one predictable fixed monthly payment.',
       perks: ['Single due date', 'Boost credit utilization score', 'Zero foreclosure after 12 EMIs*'],
     },
@@ -496,7 +496,7 @@ export default function PersonalLoansPage() {
       range: '₹50,000 – ₹18 Lakh',
       icon: GraduationCap,
       photo:
-        'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=85',
+        '/travel.jpg?auto=format&fit=crop&w=1200&q=85',
       caption: 'Invest in executive certifications, solo travel, or relocation deposits without pledging assets.',
       perks: ['Instant video KYC', 'No guarantor required', 'Part-prepay anytime*'],
     },
@@ -986,7 +986,7 @@ export default function PersonalLoansPage() {
                 <ScrollParallax speed={-20}>
                   <div className="relative rounded-[32px] overflow-hidden h-[440px] shadow-2xl shadow-blue-950/10">
                     <img
-                      src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=85"
+                      src="/digital.jpg?auto=format&fit=crop&w=1000&q=85"
                       alt="Borrower completing mobile video KYC from cafe"
                       loading="lazy"
                       className="h-full w-full object-cover"

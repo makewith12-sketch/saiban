@@ -344,7 +344,7 @@ const InteractiveHouseIllustration: React.FC = () => {
   );
 };
 
-// --- Customer Testimonials Data (South Asian / Indian Names & Faces) ---
+// --- Customer Testimonials Data (Real Indian Faces & Profiles) ---
 interface Testimonial {
   name: string;
   city: string;
@@ -363,7 +363,7 @@ const testimonials: Testimonial[] = [
     review:
       'Transparent interest breakdown and zero hidden charges. My ₹85 Lakh home loan was sanctioned in just two working days without endless branch visits.',
     avatar:
-      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=150&q=80',
+      'https://unsplash.com/photos/zXR0fNWHDDQ/download?force=true&w=200',
   },
   {
     name: 'Priya Nair',
@@ -373,7 +373,7 @@ const testimonials: Testimonial[] = [
     review:
       'Switching my existing housing loan saved me nearly ₹4,800 every month on EMIs. The advisor handled all foreclosure paperwork seamlessly.',
     avatar:
-      'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80',
+      'https://unsplash.com/photos/8mk3fQmqWdo/download?force=true&w=200',
   },
   {
     name: 'Rohan Deshmukh',
@@ -383,7 +383,7 @@ const testimonials: Testimonial[] = [
     review:
       'Stage-wise builder disbursement was super smooth. Whenever a demand letter arrived, funds were released within 24 hours.',
     avatar:
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80',
+      'https://unsplash.com/photos/1tRhXUpe0bY/download?force=true&w=200',
   },
   {
     name: 'Ananya Verma',
@@ -393,7 +393,7 @@ const testimonials: Testimonial[] = [
     review:
       'Finding a single lender for both land purchase and house construction was tough until I spoke to the team here. Truly stress-free guidance.',
     avatar:
-      'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80',
+      'https://unsplash.com/photos/BcS4rRrBUQI/download?force=true&w=200',
   },
   {
     name: 'Vikramaditya Singh',
@@ -403,7 +403,7 @@ const testimonials: Testimonial[] = [
     review:
       'As a business owner, getting maximum eligibility based on GST and ITR filings used to be a hurdle. They matched me with the exact right bank.',
     avatar:
-      'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=150&q=80',
+      'https://unsplash.com/photos/M--h56GfeWk/download?force=true&w=200',
   },
   {
     name: 'Meera Krishnan',
@@ -413,7 +413,7 @@ const testimonials: Testimonial[] = [
     review:
       'Doorstep KYC and clear legal verification made expanding our family home effortless. Highly recommend checking your EMI here first.',
     avatar:
-      'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=150&q=80',
+      'https://unsplash.com/photos/8ni422pxhhw/download?force=true&w=200',
   },
 ];
 
@@ -934,9 +934,9 @@ export default function HomeLoansPage() {
                   <div className="flex items-center gap-3.5 pt-4 border-t border-slate-200/70">
                     <img
                       src={item.avatar}
-                      alt={item.name}
+                      alt={`${item.name} - ${item.city}`}
                       loading="lazy"
-                      className="h-11 w-11 rounded-full object-cover ring-2 ring-white shadow-sm"
+                      className="h-11 w-11 rounded-full object-cover object-top ring-2 ring-blue-100 shadow-sm bg-slate-100"
                     />
                     <div>
                       <h4 className="text-sm font-bold text-[#0a192f]">{item.name}</h4>
