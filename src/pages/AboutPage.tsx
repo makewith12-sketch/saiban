@@ -168,15 +168,26 @@ export default function AboutPage() {
                 advisory and syndication, and last-mile or special-situation funding.
               </p>
             </div>
-            <div className="rounded-3xl bg-[#0a192f] p-7 text-white shadow-xl sm:p-9">
-              <div className="text-[10px] font-extrabold uppercase tracking-[.18em] text-[#a9d56c]">
-                Executive leadership
+           <div className="rounded-3xl bg-[#0a192f] p-7 text-white shadow-xl sm:p-9">
+              <div className="flex items-center gap-5">
+                <img
+                  src="/ceo.png"
+                  alt="Salauddin Ahamad Shaikh, CEO & Managing Director"
+                  className="h-20 w-20 shrink-0 rounded-2xl border border-white/15 object-cover object-top shadow-md sm:h-24 sm:w-24"
+                />
+                <div>
+                  <div className="text-[10px] font-extrabold uppercase tracking-[.18em] text-[#a9d56c]">
+                    Executive leadership
+                  </div>
+                  <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
+                    Salauddin Ahamad Shaikh
+                  </h2>
+                  <p className="mt-1 text-sm font-semibold text-blue-200">
+                    CEO & Managing Director
+                  </p>
+                </div>
               </div>
-              <h2 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
-                Salauddin Ahamad Shaikh
-              </h2>
-              <p className="mt-1 text-sm font-semibold text-blue-200">CEO & Managing Director</p>
-              <p className="mt-5 border-t border-white/15 pt-5 text-xs leading-6 text-slate-300">
+              <p className="mt-6 border-t border-white/15 pt-5 text-xs leading-6 text-slate-300">
                 The team supports project-finance advisory, business and working-capital
                 requirements, real-estate and construction funding, mortgage finance and lender
                 coordination.
