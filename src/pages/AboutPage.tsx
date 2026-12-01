@@ -134,25 +134,7 @@ export default function AboutPage() {
   const ActiveStepIcon = steps[activeStep].icon;
 
   return (
-    <InteriorPage>
-      <PageHero
-        eyebrow="About Saiban Capital Solutions"
-        title={
-          <>
-            Guidance for the
-            <br />
-            <span className="text-[#0052cc]">funding journey.</span>
-          </>
-        }
-        description="Saiban Capital Solutions Pvt. Ltd. is a financial consultancy and funding facilitation firm supporting businesses, developers, entrepreneurs and project promoters across India."
-        image="/verifiedadvisors.png"
-        imageAlt="Financial consultant reviewing business information"
-        imageLabel="25 years of industry experience"
-      >
-        <PrimaryLink href="/contact">Connect with our team</PrimaryLink>
-      </PageHero>
-
-      <section className="bg-white py-14 md:py-20">
+    <InteriorPage><section className="bg-white py-14 md:py-20">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
             <div>
@@ -211,6 +193,24 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      <PageHero
+        eyebrow="About Saiban Capital Solutions"
+        title={
+          <>
+            Guidance for the
+            <br />
+            <span className="text-[#0052cc]">funding journey.</span>
+          </>
+        }
+        description="Saiban Capital Solutions Pvt. Ltd. is a financial consultancy and funding facilitation firm supporting businesses, developers, entrepreneurs and project promoters across India."
+        image="/verifiedadvisors.png"
+        imageAlt="Financial consultant reviewing business information"
+        imageLabel="25 years of industry experience"
+      >
+        <PrimaryLink href="/contact">Connect with our team</PrimaryLink>
+      </PageHero>
+
+      
 
       <section className="interior-grid bg-[#f8f9fc] py-14 md:py-20">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
