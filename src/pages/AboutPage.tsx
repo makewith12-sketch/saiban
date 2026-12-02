@@ -134,9 +134,10 @@ export default function AboutPage() {
   const ActiveStepIcon = steps[activeStep].icon;
 
   return (
-    <InteriorPage><section className="bg-white py-14 md:py-20">
+    <InteriorPage>
+      <section className="bg-white py-14 md:py-20">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
             <div>
               <SectionHeading
                 eyebrow="Company overview"
@@ -150,30 +151,35 @@ export default function AboutPage() {
                 advisory and syndication, and last-mile or special-situation funding.
               </p>
             </div>
-           <div className="rounded-3xl bg-[#0a192f] p-7 text-white shadow-xl sm:p-9">
-              <div className="flex items-center gap-5">
-                <img
-                  src="/ceo.png"
-                  alt="Salauddin Ahamad Shaikh, CEO & Managing Director"
-                  className="h-20 w-20 shrink-0 rounded-2xl border border-white/15 object-cover object-top shadow-md sm:h-24 sm:w-24"
-                />
-                <div>
-                  <div className="text-[10px] font-extrabold uppercase tracking-[.18em] text-[#a9d56c]">
+
+            <div className="overflow-hidden rounded-3xl bg-[#0a192f] text-white shadow-2xl ring-1 ring-white/10">
+              <div className="grid sm:grid-cols-[230px_1fr] md:grid-cols-[260px_1fr]">
+                <div className="relative h-72 w-full bg-slate-900 sm:h-full sm:min-h-[340px]">
+                  <img
+                    src="/ceo.png"
+                    alt="Salauddin Ahamad Shaikh, CEO & Managing Director"
+                    className="h-full w-full object-cover object-top"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a192f]/60 via-transparent to-transparent sm:bg-gradient-to-r sm:from-transparent sm:via-transparent sm:to-[#0a192f]/30" />
+                </div>
+
+                <div className="flex flex-col justify-center p-7 sm:p-8 md:p-9">
+                  <span className="inline-flex w-fit items-center rounded-full border border-[#a9d56c]/30 bg-[#a9d56c]/10 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#a9d56c]">
                     Executive leadership
-                  </div>
-                  <h2 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
+                  </span>
+                  <h2 className="mt-4 text-2xl font-extrabold tracking-tight sm:text-3xl">
                     Salauddin Ahamad Shaikh
                   </h2>
-                  <p className="mt-1 text-sm font-semibold text-blue-200">
-                    CEO & Managing Director
+                  <p className="mt-1.5 text-sm font-semibold text-blue-200">
+                    CEO &amp; Managing Director
+                  </p>
+                  <p className="mt-6 border-t border-white/15 pt-5 text-xs leading-6 text-slate-300">
+                    The team supports project-finance advisory, business and working-capital
+                    requirements, real-estate and construction funding, mortgage finance and lender
+                    coordination.
                   </p>
                 </div>
               </div>
-              <p className="mt-6 border-t border-white/15 pt-5 text-xs leading-6 text-slate-300">
-                The team supports project-finance advisory, business and working-capital
-                requirements, real-estate and construction funding, mortgage finance and lender
-                coordination.
-              </p>
             </div>
           </div>
 
@@ -193,6 +199,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
       <PageHero
         eyebrow="About Saiban Capital Solutions"
         title={
@@ -209,8 +216,6 @@ export default function AboutPage() {
       >
         <PrimaryLink href="/contact">Connect with our team</PrimaryLink>
       </PageHero>
-
-      
 
       <section className="interior-grid bg-[#f8f9fc] py-14 md:py-20">
         <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8">
